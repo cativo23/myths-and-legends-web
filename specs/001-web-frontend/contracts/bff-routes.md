@@ -7,6 +7,7 @@ reviewed target for 2.4 (login and session) and 2.5/2.6 (admin writes).
 | Route | Session 2.2 | Purpose | Success | Failures |
 |---|---|---|---|---|
 | `GET /api/health` | built | Proves server wiring; no API call | `200 {"status":"ok"}` | none |
+| `GET /api/entities` | 2.3 (data layer) | Public catalog list; forwards `entity_type`, `category`, `sort`, `order`, `page`, `size` and optional `q` to the API list. Never sends `is_active`, never calls `/entities/search` | `200` paginated list (`items`, `total`, `page`, `size`, `pages`) | `422` validation (empty after trim is dropped, over 200 characters is rejected here); other categories via the single error layer |
 | `POST /api/auth/login` | 2.4 | Email and password to API login; set both cookies | `204`, cookies set | `401` generic message; `429` with wait time; `403` non-admin |
 | `POST /api/auth/refresh` | 2.4 | Renew session using the refresh cookie, **serialized per session** | `204`, cookies rotated | `401` session ended, cookies cleared |
 | `POST /api/auth/logout` | 2.4 | Revoke refresh token at the API; clear cookies | `204` | cookies cleared even if the API call fails |

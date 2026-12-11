@@ -13,7 +13,7 @@
 Facts verified against the API repository (`myths-and-legends-api`, `develop` at 66609d0):
 
 - The API's real data model is Salvadoran folklore: categories are MYTH, LEGEND and TRADITION; entity types are CHARACTER, PLACE, OBJECT, GROUP and EVENT; locations are Salvadoran departments; seed entities include La Ciguanaba, El Cipitillo (El Cipitío), El Cadejo Blanco and Negro, Volcán Izalco, La Llorona, El Duende, La Familia Girola, La Carreta Chillona, El Justo Juez de la Noche and Laguna de Olomega. The API's OpenAPI examples and descriptions still mention Egyptian, Greek and Norse mythologies; they are stale and must not guide the UI.
-- Public reads exist for entities (paginated list with filters by entity type and category, sort by id/name/created_at, page size up to 100), entity search (`q`, 1 to 200 characters, over name, description and origin), entity detail with nested relations, categories, entity types, locations and sources. All writes are superuser-only.
+- Public reads exist for entities (paginated list with filters by entity type and category, sort by id/name/created_at, page size up to 100), an optional `q` on that same list (1 to 200 characters, case-insensitive over name, description and origin; combines with the filters, and `total`/`pages` count only the matches; since API v0.2.1; `GET /entities/search` is deprecated, unpaginated and includes inactive entities, so the client never uses it), entity detail with nested relations, categories, entity types, locations and sources. All writes are superuser-only.
 - The entity list has **no filter by country**, and `Country` has no relations to entities (API roadmap risk 14). A country-based catalog view is therefore out of scope until the API models it.
 - Login returns `access_token`, `refresh_token` and `expires_at` in the JSON body; the API never sets cookies. The refresh token is single-use, rotated, stored hashed, and there is one session per user: a second login kills the first session's refresh token, and reusing a rotated token returns 401.
 - There is no user registration endpoint. Admin accounts are created outside the UI.
@@ -152,7 +152,7 @@ A visitor reads the API documentation in the site's own visual style and a page 
 ### Functional Requirements
 
 - **FR-001**: Visitors MUST be able to list entities with pagination, filter by kind and category, sort by name, id or creation date in both directions, and have that view reflected in the address.
-- **FR-002**: Visitors MUST be able to search entities by free text (1 to 200 characters) and see matches or a "no results" state.
+- **FR-002**: Visitors MUST be able to search entities by free text (1 to 200 characters) through the `q` parameter of the entity list, and see matches or a "no results" state. A term over 200 characters is explained to the visitor and never sent; `%` and `_` are sent as typed (API roadmap risk 10, decided in the 2.3 plan).
 - **FR-003**: Visitors MUST be able to open an entity and see its image, description, category, kind, characteristics, locations, sources and relations, with each relation linking to the related entity.
 - **FR-004**: Symmetric relations MUST be shown once per related entity.
 - **FR-005**: Administrators MUST be able to sign in with email and password and sign out.
