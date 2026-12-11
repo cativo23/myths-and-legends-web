@@ -46,6 +46,14 @@ describe('GET /api/entities', async () => {
     expect(received).toEqual([])
   })
 
+  it('should_use_the_first_value_when_a_parameter_is_repeated_and_ignore_unknown_ones', async () => {
+    const response = await fetch('/api/entities?q=Cadejo&q=Llorona&is_active=false&unknown=1')
+
+    expect(response.status).toBe(200)
+    const forwarded = new URL(received[0]!, apiBaseUrl)
+    expect(Object.fromEntries(forwarded.searchParams)).toEqual({ q: 'Cadejo' })
+  })
+
   it('should_map_an_api_failure_without_leaking_its_payload', async () => {
     reply = { status: 500, body: { detail: 'Traceback: secret internals' } }
 
