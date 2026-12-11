@@ -40,7 +40,7 @@ query normalizer, and a thin `GET /api/entities` route. Search uses the optional
 
 ## Tasks
 
-- [ ] T101 Test then implement `server/utils/catalogQuery.ts` (`should_drop_a_blank_q`, `should_trim_q`, `should_reject_q_over_200_characters`, `should_accept_q_of_exactly_200_characters`, `should_cap_size_at_100`, `should_never_set_is_active`)
+- [X] T101 Test then implement `server/utils/catalogQuery.ts` (`should_drop_a_blank_q`, `should_trim_q`, `should_reject_q_over_200_characters`, `should_accept_q_of_exactly_200_characters`, `should_cap_size_at_100`, `should_never_set_is_active`)
 - [ ] T102 Test then add `ApiClient.listEntities` (fake fetch asserts `q` and the filters reach `/api/v1/entities/`, and that `/entities/search` is never called; failures map through the existing wrapper)
 - [ ] T103 Test then add `server/api/entities.get.ts` (valid query returns the paginated body; over-200 `q` returns the `validation` user-facing error without calling the API; API 422 and network failure map through the single error layer)
 - [ ] T104 Run lint, typecheck, tests and the client-drift check; one commit per task, conventional commits
