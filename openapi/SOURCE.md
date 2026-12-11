@@ -6,9 +6,9 @@ Never edit either by hand: refresh the snapshot, run `pnpm client:generate`, com
 | Field | Value |
 |---|---|
 | API repository | `cativo23/myths-and-legends-api` |
-| Source | tag `v0.2.0` at commit `bd05cba` |
-| `info.version` in the document | `0.2.0` |
-| Exported on | 2026-11-28 |
+| Source | tag `v0.2.1` at commit `935b120` |
+| `info.version` in the document | `0.2.1` |
+| Exported on | 2026-12-10 |
 | Scope | full schema: public and admin routes (31 paths, OpenAPI 3.1.0) |
 
 ## How it was exported

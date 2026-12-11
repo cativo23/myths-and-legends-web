@@ -1,5 +1,7 @@
 import { createClient, createConfig } from '../../app/api-client/client'
-import { healthCheckApiV1HealthGet } from '../../app/api-client'
+import { healthCheckApiV1HealthGet, listEntitiesApiV1EntitiesGet } from '../../app/api-client'
+import type { PageEntity } from '../../app/api-client'
+import type { CatalogQuery } from './catalogQuery.ts'
 import type { ApiFailure } from './errors.ts'
 
 export type ApiResult<T> = { ok: true, data: T } | { ok: false, failure: ApiFailure }
@@ -7,6 +9,7 @@ export type ApiResult<T> = { ok: true, data: T } | { ok: false, failure: ApiFail
 /** The only surface the server code uses to talk to the API; tests replace it with a typed fake. */
 export interface ApiClient {
   healthCheck: () => Promise<ApiResult<unknown>>
+  listEntities: (query: CatalogQuery) => Promise<ApiResult<PageEntity>>
 }
 
 export interface ApiClientOptions {
@@ -40,5 +43,6 @@ export function createApiClient({ baseUrl, fetch }: ApiClientOptions): ApiClient
 
   return {
     healthCheck: () => call(() => healthCheckApiV1HealthGet({ client })),
+    listEntities: query => call(() => listEntitiesApiV1EntitiesGet({ client, query })),
   }
 }

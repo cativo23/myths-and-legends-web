@@ -1998,6 +1998,12 @@ export type ListEntitiesApiV1EntitiesGetData = {
          */
         is_active?: boolean | null;
         /**
+         * Q
+         *
+         * Search term: case-insensitive match on name, description or origin. Combines with the other filters. Unlike `/entities/search`, inactive entities are left out unless `is_active=false`.
+         */
+        q?: string | null;
+        /**
          * Page
          *
          * Page number
