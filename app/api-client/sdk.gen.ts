@@ -237,7 +237,9 @@ export const createEntityApiV1EntitiesPost = <ThrowOnError extends boolean = fal
 /**
  * Search Entities
  *
- * Search entities by name, description, or origin using a free-text query.
+ * **Deprecated**: use `GET /entities` with the `q` parameter, which searches the same fields and also supports filters, sorting and pagination. This endpoint keeps its behavior: it returns every match as a plain list, inactive entities included.
+ *
+ * @deprecated
  */
 export const searchEntitiesApiV1EntitiesSearchGet = <ThrowOnError extends boolean = false>(options: Options<SearchEntitiesApiV1EntitiesSearchGetData, ThrowOnError>): RequestResult<SearchEntitiesApiV1EntitiesSearchGetResponses, SearchEntitiesApiV1EntitiesSearchGetErrors, ThrowOnError> => (options.client ?? client).get<SearchEntitiesApiV1EntitiesSearchGetResponses, SearchEntitiesApiV1EntitiesSearchGetErrors, ThrowOnError>({ url: '/api/v1/entities/search', ...options });
 
